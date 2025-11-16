@@ -1,0 +1,45 @@
+{
+    "name": "XRControls",
+    "maps": [
+        {
+            "name": "LeftHand",
+            "id": "a4f92043-5a4e-4963-9157-dfba3e709dc3",
+            "actions": [
+                {
+                    "name": "New action",
+                    "type": "Button",
+                    "id": "8d34e3a2-692a-45b9-8eb6-6203abace8b4",
+                    "expectedControlType": "",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false
+                }
+            ],
+            "bindings": [
+                {
+                    "name": "",
+                    "id": "e9a8eab6-dc15-4cc2-a929-12007fa42a01",
+                    "path": "",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "New action",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "34327275-5b94-4ea3-bf32-b0e61bfa1461",
+                    "path": "",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "New action",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                }
+            ]
+        }
+    ],
+    "controlSchemes": []
+}

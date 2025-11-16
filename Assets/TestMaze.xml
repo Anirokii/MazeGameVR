@@ -1,0 +1,89 @@
+<set unique="false">
+  <!-- Tiles list -->
+  <tiles>
+    <!-- Floor: fully open (no rotation needed) -->
+    <tile name="WFC/Tiles_Maze/Cube_Floor" symmetry="X" weight="2.0"/>
+
+    <!-- Wall: straight segment, 2 orientations (I symmetry) -->
+    <tile name="WFC/Tiles_Maze/Cube_Wall" symmetry="I" weight="1.5"/>
+
+    <!-- Corner: L-shaped, 4 rotations -->
+    <tile name="WFC/Tiles_Maze/Cube_Corner" symmetry="L" weight="1.0"/>
+
+    <!-- Door: straight like a wall but rarer (I symmetry) -->
+    <tile name="WFC/Tiles_Maze/Cube_Door" symmetry="I" weight="0.4"/>
+  </tiles>
+
+  <!-- Neighbor rules
+       Convention: a neighbor entry "left='TileName i' right='TileName2 j'"
+       indicates compatibility when the first tile at rotation i is adjacent to the second tile to its right at rotation j.
+       We enumerate combinations to ensure walls form continuous lines, corners connect to walls,
+       floors connect to floors and to doors, and doors appear in floor boundaries.
+  -->
+  <neighbors>
+    <!-- Floor ↔ Floor (floor is open, allows contiguous corridors) -->
+    <neighbor left="WFC/Tiles_Maze/Cube_Floor 0" right="WFC/Tiles_Maze/Cube_Floor 0"/>
+
+    <!-- Floor ↔ Door (doors sit on floor) -->
+    <neighbor left="WFC/Tiles_Maze/Cube_Floor 0" right="WFC/Tiles_Maze/Cube_Door 0"/>
+    <neighbor left="WFC/Tiles_Maze/Cube_Floor 0" right="WFC/Tiles_Maze/Cube_Door 1"/>
+
+    <!-- Floor ↔ Wall (floor adjacent to wall on any side) -->
+    <neighbor left="WFC/Tiles_Maze/Cube_Floor 0" right="WFC/Tiles_Maze/Cube_Wall 0"/>
+    <neighbor left="WFC/Tiles_Maze/Cube_Floor 0" right="WFC/Tiles_Maze/Cube_Wall 1"/>
+
+    <!-- Wall ↔ Wall (generate continuous wall lines, both parallel & perpendicular where corner allows) -->
+    <neighbor left="WFC/Tiles_Maze/Cube_Wall 0" right="WFC/Tiles_Maze/Cube_Wall 0"/>
+    <neighbor left="WFC/Tiles_Maze/Cube_Wall 0" right="WFC/Tiles_Maze/Cube_Wall 1"/>
+    <neighbor left="WFC/Tiles_Maze/Cube_Wall 1" right="WFC/Tiles_Maze/Cube_Wall 1"/>
+    <neighbor left="WFC/Tiles_Maze/Cube_Wall 1" right="WFC/Tiles_Maze/Cube_Wall 0"/>
+
+    <!-- Wall ↔ Corner (corners connect walls properly) -->
+    <!-- corner rotations 0..3, wall rotations 0..1; enumerate combinations so corners can accept walls on each adjacent side -->
+    <neighbor left="WFC/Tiles_Maze/Cube_Wall 0" right="WFC/Tiles_Maze/Cube_Corner 0"/>
+    <neighbor left="WFC/Tiles_Maze/Cube_Wall 0" right="WFC/Tiles_Maze/Cube_Corner 3"/>
+    <neighbor left="WFC/Tiles_Maze/Cube_Wall 1" right="WFC/Tiles_Maze/Cube_Corner 1"/>
+    <neighbor left="WFC/Tiles_Maze/Cube_Wall 1" right="WFC/Tiles_Maze/Cube_Corner 2"/>
+
+    <!-- Corner ↔ Corner (allow connected corners when appropriate) -->
+    <neighbor left="WFC/Tiles_Maze/Cube_Corner 0" right="WFC/Tiles_Maze/Cube_Corner 1"/>
+    <neighbor left="WFC/Tiles_Maze/Cube_Corner 1" right="WFC/Tiles_Maze/Cube_Corner 2"/>
+    <neighbor left="WFC/Tiles_Maze/Cube_Corner 2" right="WFC/Tiles_Maze/Cube_Corner 3"/>
+    <neighbor left="WFC/Tiles_Maze/Cube_Corner 3" right="WFC/Tiles_Maze/Cube_Corner 0"/>
+
+    <!-- Corner ↔ Floor (corners can border floors on their inner sides) -->
+    <neighbor left="WFC/Tiles_Maze/Cube_Corner 0" right="WFC/Tiles_Maze/Cube_Floor 0"/>
+    <neighbor left="WFC/Tiles_Maze/Cube_Corner 1" right="WFC/Tiles_Maze/Cube_Floor 0"/>
+    <neighbor left="WFC/Tiles_Maze/Cube_Corner 2" right="WFC/Tiles_Maze/Cube_Floor 0"/>
+    <neighbor left="WFC/Tiles_Maze/Cube_Corner 3" right="WFC/Tiles_Maze/Cube_Floor 0"/>
+
+    <!-- Door ↔ Wall (doors usually embedded in wall lines) -->
+    <neighbor left="WFC/Tiles_Maze/Cube_Door 0" right="WFC/Tiles_Maze/Cube_Wall 0"/>
+    <neighbor left="WFC/Tiles_Maze/Cube_Door 1" right="WFC/Tiles_Maze/Cube_Wall 1"/>
+    <neighbor left="WFC/Tiles_Maze/Cube_Wall 0" right="WFC/Tiles_Maze/Cube_Door 0"/>
+    <neighbor left="WFC/Tiles_Maze/Cube_Wall 1" right="WFC/Tiles_Maze/Cube_Door 1"/>
+
+    <!-- Door ↔ Floor (allows passage) -->
+    <neighbor left="WFC/Tiles_Maze/Cube_Door 0" right="WFC/Tiles_Maze/Cube_Floor 0"/>
+    <neighbor left="WFC/Tiles_Maze/Cube_Door 1" right="WFC/Tiles_Maze/Cube_Floor 0"/>
+
+    <!-- General symmetric entries to ensure both-direction compatibility (mirror neighbors) -->
+    <!-- Mirror some key pairs: right->left symmetrical entries -->
+    <neighbor left="WFC/Tiles_Maze/Cube_Floor 0" right="WFC/Tiles_Maze/Cube_Corner 0"/>
+    <neighbor left="WFC/Tiles_Maze/Cube_Floor 0" right="WFC/Tiles_Maze/Cube_Corner 1"/>
+    <neighbor left="WFC/Tiles_Maze/Cube_Floor 0" right="WFC/Tiles_Maze/Cube_Corner 2"/>
+    <neighbor left="WFC/Tiles_Maze/Cube_Floor 0" right="WFC/Tiles_Maze/Cube_Corner 3"/>
+
+    <!-- Prevent direct Door↔Door adjacency (omitting Door-Door neighbor) to avoid two doors touching -->
+  </neighbors>
+
+  <!-- Subsets: default group with all tiles -->
+  <subsets>
+    <subset name="default">
+      <stile name="WFC/Tiles_Maze/Cube_Floor"/>
+      <stile name="WFC/Tiles_Maze/Cube_Wall"/>
+      <stile name="WFC/Tiles_Maze/Cube_Corner"/>
+      <stile name="WFC/Tiles_Maze/Cube_Door"/>
+    </subset>
+  </subsets>
+</set>

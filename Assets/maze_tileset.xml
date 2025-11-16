@@ -1,0 +1,41 @@
+﻿<set>
+  <tiles>
+    <tile name="WFC/Tiles_Maze/Cube_Floor" symmetry="X" weight="2" />
+    <tile name="WFC/Tiles_Maze/Cube_Wall" symmetry="I" weight="1.5" />
+    <tile name="WFC/Tiles_Maze/Cube_Corner" symmetry="L" weight="1" />
+    <tile name="WFC/Tiles_Maze/Cube_Door" symmetry="I" weight="0.2" />
+    <!-- door (exit) -->
+  </tiles>
+  <neighbors>
+    <!-- floor open -->
+    <neighbor left="WFC/Tiles_Maze/Cube_Floor 0" right="WFC/Tiles_Maze/Cube_Floor 0" />
+    <!-- floor / wall adjacency -->
+    <neighbor left="WFC/Tiles_Maze/Cube_Floor 0" right="WFC/Tiles_Maze/Cube_Wall 0" />
+    <neighbor left="WFC/Tiles_Maze/Cube_Floor 0" right="WFC/Tiles_Maze/Cube_Wall 1" />
+    <!-- wall continuity -->
+    <neighbor left="WFC/Tiles_Maze/Cube_Wall 0" right="WFC/Tiles_Maze/Cube_Wall 0" />
+    <neighbor left="WFC/Tiles_Maze/Cube_Wall 0" right="WFC/Tiles_Maze/Cube_Wall 1" />
+    <neighbor left="WFC/Tiles_Maze/Cube_Wall 1" right="WFC/Tiles_Maze/Cube_Wall 1" />
+    <!-- corner connections -->
+    <neighbor left="WFC/Tiles_Maze/Cube_Wall 0" right="WFC/Tiles_Maze/Cube_Corner 0" />
+    <neighbor left="WFC/Tiles_Maze/Cube_Wall 1" right="WFC/Tiles_Maze/Cube_Corner 1" />
+    <neighbor left="WFC/Tiles_Maze/Cube_Corner 0" right="WFC/Tiles_Maze/Cube_Floor 0" />
+    <neighbor left="WFC/Tiles_Maze/Cube_Corner 1" right="WFC/Tiles_Maze/Cube_Floor 0" />
+    <neighbor left="WFC/Tiles_Maze/Cube_Floor 0" right="WFC/Tiles_Maze/Cube_Corner 0" />
+    <neighbor left="WFC/Tiles_Maze/Cube_Floor 0" right="WFC/Tiles_Maze/Cube_Corner 1" />
+    <!-- door adjacency allowed to floor and wall (door acts as opening in wall) -->
+    <neighbor left="WFC/Tiles_Maze/Cube_Door 0" right="WFC/Tiles_Maze/Cube_Floor 0" />
+    <neighbor left="WFC/Tiles_Maze/Cube_Door 0" right="WFC/Tiles_Maze/Cube_Wall 0" />
+    <neighbor left="WFC/Tiles_Maze/Cube_Floor 0" right="WFC/Tiles_Maze/Cube_Door 0" />
+    <neighbor left="WFC/Tiles_Maze/Cube_Wall 0" right="WFC/Tiles_Maze/Cube_Door 0" />
+    <!-- omit Door↔Door adjacency to avoid adjacent doors -->
+  </neighbors>
+  <subsets>
+    <subset name="default">
+      <stile name="WFC/Tiles_Maze/Cube_Floor" />
+      <stile name="WFC/Tiles_Maze/Cube_Wall" />
+      <stile name="WFC/Tiles_Maze/Cube_Corner" />
+      <stile name="WFC/Tiles_Maze/Cube_Door" />
+    </subset>
+  </subsets>
+</set>

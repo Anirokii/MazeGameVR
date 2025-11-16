@@ -1,0 +1,29 @@
+<set>
+  <tiles>
+<tile name="WFC/Tiles_Maze/Cube_Corner" symmetry="X" weight="1.0"/>
+<tile name="WFC/Tiles_Maze/Cube_Wall" symmetry="X" weight="1.0"/>
+<tile name="WFC/Tiles_Maze/Cube_Door" symmetry="X" weight="1.0"/>
+<tile name="WFC/Tiles_Maze/Cube_Floor" symmetry="X" weight="1.0"/>
+	</tiles>
+<neighbors>  <neighbor left="WFC/Tiles_Maze/Cube_Wall 1" right="WFC/Tiles_Maze/Cube_Wall 1"/>
+  <neighbor left="WFC/Tiles_Maze/Cube_Floor 0" right="WFC/Tiles_Maze/Cube_Floor 0"/>
+  <neighbor left="WFC/Tiles_Maze/Cube_Floor 1" right="WFC/Tiles_Maze/Cube_Floor 1"/>
+  <neighbor left="WFC/Tiles_Maze/Cube_Floor 0" right="WFC/Tiles_Maze/Cube_Wall 0"/>
+  <neighbor left="WFC/Tiles_Maze/Cube_Corner 0" right="WFC/Tiles_Maze/Cube_Wall 0"/>
+  <neighbor left="WFC/Tiles_Maze/Cube_Corner 1" right="WFC/Tiles_Maze/Cube_Wall 1"/>
+  <neighbor left="WFC/Tiles_Maze/Cube_Wall 0" right="WFC/Tiles_Maze/Cube_Wall 0"/>
+  <neighbor left="WFC/Tiles_Maze/Cube_Wall 1" right="WFC/Tiles_Maze/Cube_Floor 1"/>
+  <neighbor left="WFC/Tiles_Maze/Cube_Wall 0" right="WFC/Tiles_Maze/Cube_Corner 0"/>
+  <neighbor left="WFC/Tiles_Maze/Cube_Floor 1" right="WFC/Tiles_Maze/Cube_Wall 1"/>
+  <neighbor left="WFC/Tiles_Maze/Cube_Wall 1" right="WFC/Tiles_Maze/Cube_Corner 1"/>
+  <neighbor left="WFC/Tiles_Maze/Cube_Wall 0" right="WFC/Tiles_Maze/Cube_Floor 0"/>
+  <neighbor left="WFC/Tiles_Maze/Cube_Wall 1" right="WFC/Tiles_Maze/Cube_Door 1"/>
+  <neighbor left="WFC/Tiles_Maze/Cube_Floor 1" right="WFC/Tiles_Maze/Cube_Corner 1"/>
+  <neighbor left="WFC/Tiles_Maze/Cube_Floor 0" right="WFC/Tiles_Maze/Cube_Door 0"/>
+  <neighbor left="WFC/Tiles_Maze/Cube_Door 1" right="WFC/Tiles_Maze/Cube_Wall 1"/>
+  <neighbor left="WFC/Tiles_Maze/Cube_Door 0" right="WFC/Tiles_Maze/Cube_Floor 0"/>
+  <neighbor left="WFC/Tiles_Maze/Cube_Floor 0" right="WFC/Tiles_Maze/Cube_Corner 0"/>
+  <neighbor left="WFC/Tiles_Maze/Cube_Corner 0" right="WFC/Tiles_Maze/Cube_Floor 0"/>
+  <neighbor left="WFC/Tiles_Maze/Cube_Corner 1" right="WFC/Tiles_Maze/Cube_Floor 1"/>
+	</neighbors>
+</set>
